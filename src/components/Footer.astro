@@ -1,0 +1,109 @@
+---
+import { FOOTER_COMPANY, FOOTER_SOLUTIONS, SITE_CONTACT } from '../data/site';
+import Icon from './ui/Icon.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-tezia-border-dark bg-tezia-canvas text-tezia-slate-300">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <!-- 4-Column Corporate Grid -->
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <!-- Column 1: Brand & Positioning -->
+      <div class="lg:col-span-4">
+        <a href="#inicio" aria-label="Tezia Technologies — Inicio" class="inline-block">
+          <img
+            src="/brand/logo-tezia-technologies-dark-transparent.png"
+            alt="Tezia Technologies"
+            width="148"
+            height="77"
+            loading="lazy"
+            decoding="async"
+            class="h-14 w-auto object-contain"
+          />
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-tezia-slate-400">
+          Desarrollamos software empresarial a la medida e implementaciones de Inteligencia Artificial para aplicaciones nuevas o existentes, trabajando con tecnologías de vanguardia.
+        </p>
+        <div class="mt-5 inline-flex items-center gap-2 rounded border border-tezia-border-dark bg-tezia-surface px-3 py-1.5 font-mono text-[11px] text-tezia-slate-300">
+          <Icon name="map-pin" class="h-3.5 w-3.5 shrink-0 text-tezia-volt" />
+          <span>Sede: {SITE_CONTACT.location}</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Desarrollos -->
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-ice">
+          Desarrollos
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {FOOTER_SOLUTIONS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-tezia-slate-400 transition-all duration-200 ease-out hover:text-tezia-volt"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 3: Navegación -->
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-ice">
+          Navegación
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {FOOTER_COMPANY.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-tezia-slate-400 transition-all duration-200 ease-out hover:text-tezia-volt"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: Contacto -->
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-ice">
+          Contacto y Cobertura
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-tezia-slate-400">
+          <li>
+            <a
+              href={`mailto:${SITE_CONTACT.email}`}
+              class="inline-flex items-center gap-2.5 text-tezia-ice transition-all duration-200 ease-out hover:text-tezia-volt"
+            >
+              <Icon name="mail" class="h-4 w-4 shrink-0 text-tezia-volt" />
+              <span>{SITE_CONTACT.email}</span>
+            </a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-tezia-indigo" />
+            <span>{SITE_CONTACT.coverage}</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-tezia-slate-400" />
+            <span>{SITE_CONTACT.schedule}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="mt-12 flex flex-col items-start justify-between gap-3 border-t border-tezia-border-dark pt-6 text-xs text-tezia-slate-400 sm:flex-row sm:items-center">
+      <p>
+        &copy; {currentYear} Tezia Technologies · {SITE_CONTACT.location}. Todos los derechos reservados.
+      </p>
+      <p class="font-mono text-[11px] text-tezia-slate-400">
+        Desarrollo de Software a la Medida
+      </p>
+    </div>
+  </div>
+</footer>

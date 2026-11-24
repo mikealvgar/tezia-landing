@@ -1,0 +1,84 @@
+---
+import HeroIsometricScene from './HeroIsometricScene.astro';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="inicio" class="bg-tezia-banner-grid border-b border-tezia-border-dark text-tezia-ice">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+      <!-- Left Column (50% -> 6 of 12 cols) -->
+      <div class="lg:col-span-6" data-reveal>
+        <!-- Signature Tezia Banner Lockup + Clean Label (No repetitive dots) -->
+        <div class="flex flex-wrap items-center gap-4">
+          <img
+            src="/brand/logo-tezia-technologies-dark-transparent.png"
+            alt="Tezia Technologies"
+            width="136"
+            height="71"
+            loading="eager"
+            decoding="async"
+            class="h-12 w-auto object-contain sm:h-14"
+          />
+          <div class="hidden h-9 w-[1px] bg-tezia-border-dark sm:block" aria-hidden="true"></div>
+          <span class="rounded border border-tezia-border-dark bg-tezia-surface px-3 py-1.5 font-mono text-xs font-medium tracking-tight text-tezia-slate-300">
+            Desarrollo de Software a la Medida
+          </span>
+        </div>
+
+        <!-- Software-First Headline -->
+        <h1 class="mt-7 text-4xl leading-[1.1] font-extrabold tracking-tight text-tezia-ice sm:text-5xl lg:text-[3.3rem]">
+          Creamos el <span class="text-tezia-volt">software a la medida</span> que impulsa la operación de tu empresa.
+        </h1>
+
+        <!-- Clear Business Description (Software primary + vanguard tech & AI support) -->
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-tezia-slate-300 sm:text-lg">
+          Desarrollamos aplicaciones diseñadas exactamente a tus requerimientos: sistemas de venta por mayoreo, plataformas de monitoreo operativo y control administrativo. Trabajamos con tecnologías de vanguardia e implementamos Inteligencia Artificial tanto en aplicaciones que ya existen como en desarrollos completamente nuevos.
+        </p>
+
+        <!-- Dual CTAs -->
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a
+            href="#contacto"
+            class="inline-flex items-center justify-center gap-2 rounded-md bg-tezia-volt px-6 py-3.5 text-sm font-bold text-tezia-canvas transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-tezia-volt-hover"
+          >
+            <span>Cotizar mi aplicación</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a
+            href="#desarrollos"
+            class="inline-flex items-center justify-center gap-2 rounded-md border border-tezia-border-dark bg-tezia-surface px-6 py-3.5 text-sm font-semibold text-tezia-ice transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-tezia-volt"
+          >
+            <span>Ver ejemplos de desarrollos</span>
+          </a>
+        </div>
+
+        <!-- Compact Business Proof Strip -->
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-tezia-border-dark pt-6 text-xs font-medium text-tezia-slate-300">
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded bg-tezia-elevated text-tezia-volt">
+              <Icon name="check" class="h-3.5 w-3.5" />
+            </span>
+            <span>Venta por mayoreo y monitoreo</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded bg-tezia-elevated text-tezia-indigo">
+              <Icon name="cpu" class="h-3.5 w-3.5" />
+            </span>
+            <span>IA para apps existentes o nuevas</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="flex h-5 w-5 items-center justify-center rounded bg-tezia-elevated text-tezia-volt">
+              <Icon name="map-pin" class="h-3.5 w-3.5" />
+            </span>
+            <span>Teziutlán, Puebla · Cobertura Nacional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (50% -> 6 of 12 cols): Animated 3D Isometric Data Transaction Scene -->
+      <div class="lg:col-span-6" data-reveal data-delay="120">
+        <HeroIsometricScene />
+      </div>
+    </div>
+  </div>
+</section>

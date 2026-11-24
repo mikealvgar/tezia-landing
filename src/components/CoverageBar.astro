@@ -1,0 +1,58 @@
+---
+import { CLIENT_CITIES } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section
+  id="cobertura"
+  aria-label="Ubicación y cobertura de clientes en México"
+  class="border-b border-tezia-border-light bg-tezia-light-alt"
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="shrink-0" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-lime">
+          Presencia Nacional
+        </p>
+        <p class="mt-1 text-sm font-medium text-tezia-ink">
+          Desde Teziutlán, Puebla acompañamos a empresas en todo México
+        </p>
+      </div>
+
+      <ul
+        class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-center lg:gap-3"
+        data-reveal
+        data-delay="80"
+      >
+        {CLIENT_CITIES.map((city) => (
+          <li>
+            <div
+              class:list={[
+                'flex items-center gap-2.5 rounded-md border px-3.5 py-2.5 transition-all duration-200 ease-out hover:-translate-y-0.5',
+                city.isHQ
+                  ? 'border-tezia-lime bg-tezia-lime-soft text-tezia-ink'
+                  : 'border-tezia-border-light bg-white text-tezia-ink hover:border-tezia-ink',
+              ]}
+            >
+              <Icon
+                name="map-pin"
+                class:list={[
+                  'h-4 w-4 shrink-0',
+                  city.isHQ ? 'text-tezia-lime' : 'text-tezia-indigo',
+                ]}
+              />
+              <div>
+                <span class="block text-sm font-semibold leading-tight text-tezia-ink">
+                  {city.name}
+                </span>
+                <span class="block font-mono text-[10px] text-tezia-muted">
+                  {city.region}
+                </span>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

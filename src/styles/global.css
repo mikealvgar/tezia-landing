@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tezia Official Brand Tokens — Flat Design System */
+  --color-tezia-canvas: #0B0F1A;
+  --color-tezia-navy: #0F172A;
+  --color-tezia-surface: #121829;
+  --color-tezia-elevated: #1B243D;
+  --color-tezia-border-dark: #26314D;
+
+  --color-tezia-light-bg: #FFFFFF;
+  --color-tezia-light-alt: #F8FAFC;
+  --color-tezia-border-light: #E2E8F0;
+
+  --color-tezia-ink: #0B0F1A;
+  --color-tezia-muted: #475569;
+  --color-tezia-ice: #F5F8FD;
+  --color-tezia-slate-300: #CBD5E1;
+  --color-tezia-slate-400: #94A3B8;
+
+  /* Primary Green Accent (Volt Lime — Light Mode & Dark Mode) */
+  --color-tezia-lime: #65A30D;
+  --color-tezia-lime-hover: #4D7C0F;
+  --color-tezia-lime-soft: #EEF7E0;
+  --color-tezia-lime-border: #D4E8B4;
+
+  --color-tezia-volt: #A9E538;
+  --color-tezia-volt-hover: #BEF05E;
+
+  /* Secondary Brand Accent (Electric Indigo) */
+  --color-tezia-indigo: #5C64E9;
+  --color-tezia-indigo-hover: #4A52D4;
+  --color-tezia-indigo-soft: #EEF0FD;
+  --color-tezia-indigo-border: #D5D8FA;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-tezia-ink);
+    background-color: var(--color-tezia-light-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Signature Tezia Social Banner Blue Grid (Flat 1px square lines, zero gradients) */
+.bg-tezia-banner-grid {
+  background-color: #0B0F1A;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%231E2942' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+.bg-flat-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%23E2E8F0' stroke-width='1' stroke-opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+/* Soft Editorial Edge-Fade Mask for Hero 3D Scene & Photography */
+.hero-photo-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 86%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Animated Glowing Data Transaction Pulses */
+@keyframes tezia-flow-dash {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+@keyframes tezia-flow-dash-reverse {
+  0% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+}
+
+@keyframes tezia-node-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.tezia-data-beam {
+  stroke-dasharray: 56 264;
+  animation: tezia-flow-dash var(--beam-duration, 3.2s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+
+.tezia-data-beam-reverse {
+  stroke-dasharray: 48 272;
+  animation: tezia-flow-dash-reverse var(--beam-duration, 3.4s) linear infinite;
+  animation-delay: var(--beam-delay, 0s);
+}
+
+.tezia-node-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tezia-node-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tezia-data-beam,
+  .tezia-data-beam-reverse,
+  .tezia-node-ring {
+    animation: none;
+  }
+}
+
+/* Scroll Reveal Animations (fade-in + 16px upward motion) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

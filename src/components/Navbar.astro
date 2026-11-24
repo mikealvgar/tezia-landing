@@ -1,0 +1,125 @@
+---
+import { NAV_ITEMS } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<header
+  id="site-navbar"
+  class="sticky top-0 z-50 w-full border-b border-tezia-border-dark bg-tezia-canvas transition-all duration-200 ease-out"
+>
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Brand Wordmark (Dark Mode Variant on Midnight Blue Navbar) -->
+    <a
+      href="#inicio"
+      aria-label="Tezia Technologies — Inicio"
+      class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-tezia-volt"
+    >
+      <img
+        src="/brand/navbar-wordmark-tezia-dark.png"
+        alt="TEZIA Technologies"
+        width="90"
+        height="34"
+        loading="eager"
+        decoding="async"
+        class="h-8 w-auto object-contain"
+      />
+    </a>
+
+    <!-- Centered Desktop Navigation -->
+    <nav aria-label="Navegación principal" class="hidden md:flex md:items-center md:gap-8">
+      {NAV_ITEMS.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-tezia-slate-300 transition-all duration-200 ease-out hover:text-tezia-volt"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right CTA + Mobile Trigger -->
+    <div class="flex items-center gap-3">
+      <a
+        href="#contacto"
+        class="hidden items-center gap-2 rounded-md bg-tezia-volt px-4 py-2.5 text-sm font-bold text-tezia-canvas transition-all duration-200 ease-out hover:bg-tezia-volt-hover md:inline-flex"
+      >
+        <span>Agendar consulta</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-tezia-border-dark bg-tezia-surface text-tezia-ice transition-all duration-200 ease-out hover:border-tezia-volt md:hidden"
+      >
+        <span data-icon-open>
+          <Icon name="menu" class="h-5 w-5" />
+        </span>
+        <span data-icon-close class="hidden">
+          <Icon name="x" class="h-5 w-5" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer (Solid Flat Dark Surface) -->
+  <div
+    id="mobile-menu-panel"
+    class="hidden border-t border-tezia-border-dark bg-tezia-canvas md:hidden"
+  >
+    <div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+      {NAV_ITEMS.map((item) => (
+        <a
+          href={item.href}
+          data-mobile-link
+          class="block rounded-md px-3 py-2.5 text-base font-medium text-tezia-ice transition-all duration-200 ease-out hover:bg-tezia-surface hover:text-tezia-volt"
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="pt-3">
+        <a
+          href="#contacto"
+          data-mobile-link
+          class="flex w-full items-center justify-center gap-2 rounded-md bg-tezia-volt px-4 py-3 text-sm font-bold text-tezia-canvas transition-all duration-200 ease-out hover:bg-tezia-volt-hover"
+        >
+          <span>Agendar consulta</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobilePanel = document.getElementById('mobile-menu-panel');
+  const iconOpen = toggleBtn?.querySelector('[data-icon-open]');
+  const iconClose = toggleBtn?.querySelector('[data-icon-close]');
+  const mobileLinks = document.querySelectorAll('[data-mobile-link]');
+
+  function setMenuState(open: boolean) {
+    if (!toggleBtn || !mobilePanel) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    mobilePanel.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuState(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenuState(false);
+  });
+</script>

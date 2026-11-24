@@ -1,0 +1,139 @@
+---
+import { ABOUT_PILLARS, ABOUT_SECTORS } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="nosotros" class="border-y border-tezia-border-light bg-tezia-light-alt py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Top Row: Intro + Senior Team Background Card -->
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-lime">
+          03 // Nosotros
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-tezia-ink sm:text-4xl">
+          Talento senior en ingeniería de software, enfocado en resultados reales
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-tezia-muted">
+          En <strong class="font-semibold text-tezia-ink">Tezia Technologies</strong> reunimos especialistas con trayectoria comprobada en la industria tecnológica. Cada persona que integra nuestro equipo cuenta con <strong class="font-semibold text-tezia-ink">más de 5 años de experiencia</strong> en desarrollo de software, sumando alrededor de <strong class="font-semibold text-tezia-ink">15 años de experiencia acumulada</strong> construyendo productos digitales confiables.
+        </p>
+        <p class="mt-3.5 text-base leading-relaxed text-tezia-muted">
+          Hemos participado en proyectos exigentes para startups financieras, plataformas de pagos, seguros, sistemas comerciales, agencias y comercio local. Hoy ponemos toda esa experiencia técnica y tecnologías de vanguardia —incluyendo Inteligencia Artificial— al alcance de empresas en Teziutlán, Puebla y todo México.
+        </p>
+      </div>
+
+      <!-- Senior Trajectory, Team Photo & Sectors Card -->
+      <div class="lg:col-span-5" data-reveal data-delay="100">
+        <div class="overflow-hidden rounded-lg border border-tezia-border-light bg-white shadow-xs">
+          <div class="aspect-[16/9] w-full overflow-hidden border-b border-tezia-border-light bg-tezia-light-alt">
+            <img
+              src="/images/hero-software-team.jpg"
+              alt="Equipo senior de Tezia Technologies colaborando en proyectos de software empresarial"
+              width="800"
+              height="450"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+          <div class="p-6">
+            <div class="grid grid-cols-2 divide-x divide-tezia-border-light border-b border-tezia-border-light pb-5">
+              <div class="pr-4">
+                <p class="font-display text-3xl font-extrabold tracking-tight text-tezia-ink tabular-nums sm:text-4xl">
+                  +5 <span class="text-lg font-bold text-tezia-lime">años</span>
+                </p>
+                <p class="mt-1 text-xs leading-snug text-tezia-muted">
+                  Experiencia individual mínima por integrante
+                </p>
+              </div>
+              <div class="pl-5">
+                <p class="font-display text-3xl font-extrabold tracking-tight text-tezia-ink tabular-nums sm:text-4xl">
+                  ~15 <span class="text-lg font-bold text-tezia-indigo">años</span>
+                </p>
+                <p class="mt-1 text-xs leading-snug text-tezia-muted">
+                  Experiencia acumulada en desarrollo de software
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-tezia-muted">
+                Sectores en los que hemos desarrollado
+              </p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {ABOUT_SECTORS.map((sector) => (
+                  <li class="rounded border border-tezia-border-light bg-tezia-light-alt px-2.5 py-1 font-mono text-xs font-medium text-tezia-ink">
+                    {sector}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission & Vision (2 Solid Flat Cards) -->
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <article
+        data-reveal
+        class="rounded-lg border border-tezia-border-light bg-white p-7 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-tezia-lime hover:shadow-md"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-tezia-lime-border bg-tezia-lime-soft text-tezia-lime">
+            <Icon name="target" class="h-5 w-5" />
+          </div>
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-tezia-lime">
+              Nuestro propósito
+            </p>
+            <h3 class="text-xl font-bold tracking-tight text-tezia-ink">Misión</h3>
+          </div>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-tezia-muted sm:text-base">
+          Impulsar el crecimiento y la eficiencia de las empresas mediante el desarrollo de software a la medida y la implementación práctica de tecnologías de vanguardia e Inteligencia Artificial, creando herramientas confiables, escalables y adaptadas a la operación real de cada cliente.
+        </p>
+      </article>
+
+      <article
+        data-reveal
+        data-delay="90"
+        class="rounded-lg border border-tezia-border-light bg-white p-7 transition-all duration-200 ease-out hover:-translate-y-1 hover:border-tezia-indigo hover:shadow-md"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-tezia-indigo-border bg-tezia-indigo-soft text-tezia-indigo">
+            <Icon name="trending-up" class="h-5 w-5" />
+          </div>
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-tezia-indigo">
+              Hacia dónde vamos
+            </p>
+            <h3 class="text-xl font-bold tracking-tight text-tezia-ink">Visión</h3>
+          </div>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-tezia-muted sm:text-base">
+          Consolidarnos como un aliado tecnológico de referencia en México en ingeniería de software empresarial e IA aplicada, reconocidos por la solidez técnica de nuestro equipo, la cercanía en el servicio desde Puebla hacia todo el país y el impacto medible en cada proyecto.
+        </p>
+      </article>
+    </div>
+
+    <!-- 4 Compact Pillars -->
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {ABOUT_PILLARS.map((pillar, idx) => (
+        <div
+          data-reveal
+          data-delay={String(idx * 70)}
+          class="rounded-lg border border-tezia-border-light bg-white p-5 transition-all duration-200 ease-out hover:border-tezia-ink"
+        >
+          <p class="font-mono text-[11px] font-semibold text-tezia-lime tabular-nums">
+            0{idx + 1}
+          </p>
+          <h4 class="mt-2 text-sm font-bold text-tezia-ink">{pillar.title}</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-tezia-muted">
+            {pillar.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

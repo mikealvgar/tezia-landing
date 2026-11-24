@@ -1,0 +1,114 @@
+---
+import { VALUE_BLOCKS } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section id="beneficios" class="bg-white py-20 sm:py-24">
+  <div class="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:px-8">
+    {VALUE_BLOCKS.map((block, index) => {
+      const isReversed = index % 2 === 1;
+      const isIndigo = block.accent === 'indigo';
+      return (
+        <div
+          id={block.id}
+          class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14"
+        >
+          <!-- Copy Column -->
+          <div
+            data-reveal
+            class:list={[
+              'lg:col-span-6',
+              isReversed ? 'lg:order-2' : 'lg:order-1',
+            ]}
+          >
+            <!-- Clean Typographic Eyebrow (No green dot pill) -->
+            <p
+              class:list={[
+                'font-mono text-xs font-semibold uppercase tracking-widest',
+                isIndigo ? 'text-tezia-indigo' : 'text-tezia-lime',
+              ]}
+            >
+              {block.eyebrow}
+            </p>
+
+            <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-tezia-ink sm:text-4xl">
+              {block.title}
+            </h2>
+
+            <p class="mt-4 text-base leading-relaxed text-tezia-muted">
+              {block.description}
+            </p>
+
+            <ul class="mt-6 space-y-3.5">
+              {block.bullets.map((bullet) => (
+                <li class="flex items-start gap-3 text-sm leading-relaxed text-tezia-ink">
+                  <span
+                    class:list={[
+                      'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded',
+                      isIndigo
+                        ? 'bg-tezia-indigo-soft text-tezia-indigo'
+                        : 'bg-tezia-lime-soft text-tezia-lime',
+                    ]}
+                  >
+                    <Icon name="check" class="h-3.5 w-3.5" />
+                  </span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-8">
+              <a
+                href="#contacto"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-tezia-ink transition-all duration-200 ease-out hover:text-tezia-lime"
+              >
+                <span>Platícanos tus requerimientos</span>
+                <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual Column: Crisp Corporate Photography in Flat Structured Frame -->
+          <div
+            data-reveal
+            data-delay="120"
+            class:list={[
+              'lg:col-span-6',
+              isReversed ? 'lg:order-1' : 'lg:order-2',
+            ]}
+          >
+            <figure class="overflow-hidden rounded-lg border border-tezia-border-light bg-tezia-light-alt shadow-sm">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-tezia-light-alt">
+                <img
+                  src={block.image}
+                  alt={block.imageAlt}
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-all duration-300 ease-out hover:scale-[1.02]"
+                />
+              </div>
+              <figcaption class="flex flex-col gap-2 border-t border-tezia-border-light bg-white px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="text-sm font-bold text-tezia-ink">{block.captionTitle}</p>
+                  <p class="mt-0.5 text-xs text-tezia-muted">{block.captionDetail}</p>
+                </div>
+                <span
+                  class:list={[
+                    'inline-flex shrink-0 self-start rounded border px-2.5 py-1 font-mono text-[11px] font-semibold sm:self-center',
+                    isIndigo
+                      ? 'border-tezia-indigo-border bg-tezia-indigo-soft text-tezia-indigo'
+                      : 'border-tezia-lime-border bg-tezia-lime-soft text-tezia-lime',
+                  ]}
+                >
+                  {block.badge}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

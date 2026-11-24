@@ -1,0 +1,227 @@
+---
+import { SITE_CONTACT } from '../data/site';
+import Icon from './ui/Icon.astro';
+---
+
+<section
+  id="contacto"
+  class="bg-tezia-banner-grid border-t border-tezia-border-dark py-20 text-tezia-ice sm:py-24"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+      <!-- Left Column: High-Contrast Value CTA -->
+      <div class="lg:col-span-6" data-reveal>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-tezia-volt">
+          Asesoría inicial sin costo
+        </p>
+
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-tezia-ice sm:text-4xl">
+          Lleva tu empresa al siguiente nivel con software hecho a tu medida.
+        </h2>
+
+        <p class="mt-4 text-base leading-relaxed text-tezia-slate-300">
+          ¿Necesitas una aplicación de venta por mayoreo, un sistema de monitoreo o incorporar Inteligencia Artificial en una herramienta que ya utilizas o crear una nueva? Platícanos cómo trabaja tu negocio y diseñamos una propuesta clara a tus necesidades.
+        </p>
+
+        <!-- Key Guarantees -->
+        <ul class="mt-8 space-y-3 text-sm text-tezia-slate-300">
+          <li class="flex items-center gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-tezia-elevated text-tezia-volt">
+              <Icon name="check" class="h-3.5 w-3.5" />
+            </span>
+            <span>{SITE_CONTACT.responseSla}</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-tezia-elevated text-tezia-volt">
+              <Icon name="check" class="h-3.5 w-3.5" />
+            </span>
+            <span>Atención directa desde Teziutlán, Puebla hacia todo México</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-tezia-elevated text-tezia-volt">
+              <Icon name="check" class="h-3.5 w-3.5" />
+            </span>
+            <span>Cotización transparente por módulos y etapas de entrega</span>
+          </li>
+        </ul>
+
+        <!-- Direct Contact Strip -->
+        <div class="mt-9 grid grid-cols-1 gap-4 border-t border-tezia-border-dark pt-7 sm:grid-cols-2">
+          <a
+            href={`mailto:${SITE_CONTACT.email}`}
+            class="flex items-center gap-3 rounded-md border border-tezia-border-dark bg-tezia-surface px-4 py-3 text-sm text-tezia-ice transition-all duration-200 ease-out hover:border-tezia-volt"
+          >
+            <Icon name="mail" class="h-4 w-4 shrink-0 text-tezia-volt" />
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-tezia-slate-400">Correo directo</span>
+              <span class="font-medium">{SITE_CONTACT.email}</span>
+            </div>
+          </a>
+          <div class="flex items-center gap-3 rounded-md border border-tezia-border-dark bg-tezia-surface px-4 py-3 text-sm text-tezia-ice">
+            <Icon name="map-pin" class="h-4 w-4 shrink-0 text-tezia-indigo" />
+            <div>
+              <span class="block font-mono text-[10px] uppercase text-tezia-slate-400">Ubicación</span>
+              <span class="font-medium">{SITE_CONTACT.location}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Clean Flat Contact Form -->
+      <div class="lg:col-span-6" data-reveal data-delay="120">
+        <div class="rounded-lg border border-tezia-border-dark bg-tezia-surface p-6 sm:p-8">
+          <div class="mb-6 flex items-center justify-between border-b border-tezia-border-dark pb-4">
+            <h3 class="text-lg font-bold text-tezia-ice">
+              Solicita una demostración o cotización
+            </h3>
+            <span class="font-mono text-xs text-tezia-slate-400">~2 min</span>
+          </div>
+
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="contact-name" class="mb-1.5 block text-xs font-medium text-tezia-slate-300">
+                  Nombre completo <span class="text-tezia-volt">*</span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Ej. Carlos Hernández"
+                  class="w-full rounded-md border border-tezia-border-dark bg-tezia-canvas px-3.5 py-2.5 text-sm text-tezia-ice placeholder-tezia-slate-400 transition-all duration-200 ease-out focus:border-tezia-volt focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="contact-company" class="mb-1.5 block text-xs font-medium text-tezia-slate-300">
+                  Empresa o negocio <span class="text-tezia-volt">*</span>
+                </label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  required
+                  autocomplete="organization"
+                  placeholder="Ej. Distribuidora Sierra"
+                  class="w-full rounded-md border border-tezia-border-dark bg-tezia-canvas px-3.5 py-2.5 text-sm text-tezia-ice placeholder-tezia-slate-400 transition-all duration-200 ease-out focus:border-tezia-volt focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="contact-email" class="mb-1.5 block text-xs font-medium text-tezia-slate-300">
+                Correo electrónico <span class="text-tezia-volt">*</span>
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="nombre@empresa.com"
+                class="w-full rounded-md border border-tezia-border-dark bg-tezia-canvas px-3.5 py-2.5 text-sm text-tezia-ice placeholder-tezia-slate-400 transition-all duration-200 ease-out focus:border-tezia-volt focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-message" class="mb-1.5 block text-xs font-medium text-tezia-slate-300">
+                ¿Qué tipo de aplicación necesitas? <span class="text-tezia-volt">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Cuéntanos si buscas una app de venta por mayoreo, sistema de monitoreo, control de inventarios o una herramienta a la medida..."
+                class="w-full resize-none rounded-md border border-tezia-border-dark bg-tezia-canvas px-3.5 py-2.5 text-sm text-tezia-ice placeholder-tezia-slate-400 transition-all duration-200 ease-out focus:border-tezia-volt focus:outline-none"
+              ></textarea>
+            </div>
+
+            <p id="contact-error" class="hidden rounded border border-red-500/40 bg-red-950/60 px-3 py-2 text-xs text-red-200" role="alert"></p>
+
+            <button
+              type="submit"
+              class="flex w-full items-center justify-center gap-2 rounded-md bg-tezia-volt px-5 py-3.5 text-sm font-bold text-tezia-canvas transition-all duration-200 ease-out hover:bg-tezia-volt-hover"
+            >
+              <span>Enviar solicitud</span>
+              <Icon name="send" class="h-4 w-4" />
+            </button>
+
+            <p class="text-center font-mono text-[11px] text-tezia-slate-400">
+              Tus datos son confidenciales y se utilizan únicamente para atender tu solicitud.
+            </p>
+          </form>
+
+          <!-- Confirmation State -->
+          <div
+            id="contact-success"
+            class="hidden rounded-md border border-tezia-volt bg-tezia-canvas p-6 text-center"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="mx-auto flex h-11 w-11 items-center justify-center rounded-md bg-tezia-volt text-tezia-canvas">
+              <Icon name="check" class="h-6 w-6" />
+            </div>
+            <h4 class="mt-4 text-lg font-bold text-tezia-ice">
+              Solicitud recibida correctamente
+            </h4>
+            <p class="mt-2 text-sm leading-relaxed text-tezia-slate-300">
+              Gracias, <span id="contact-success-name" class="font-semibold text-tezia-ice"></span>. Nuestro equipo revisará tus requerimientos y te responderá a <span id="contact-success-email" class="font-mono text-tezia-volt"></span> en menos de 24 horas hábiles.
+            </p>
+            <button
+              id="contact-reset"
+              type="button"
+              class="mt-5 inline-flex items-center gap-2 rounded-md border border-tezia-border-dark bg-tezia-surface px-4 py-2 text-xs font-semibold text-tezia-ice transition-all duration-200 ease-out hover:border-tezia-volt"
+            >
+              Enviar otra consulta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const errorBox = document.getElementById('contact-error');
+  const successBox = document.getElementById('contact-success');
+  const successName = document.getElementById('contact-success-name');
+  const successEmail = document.getElementById('contact-success-email');
+  const resetBtn = document.getElementById('contact-reset');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
+    const company = String(formData.get('company') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !company || !emailValid || message.length < 8) {
+      if (errorBox) {
+        errorBox.textContent =
+          'Por favor completa todos los campos obligatorios con un correo electrónico válido.';
+        errorBox.classList.remove('hidden');
+      }
+      return;
+    }
+
+    errorBox?.classList.add('hidden');
+    if (successName) successName.textContent = name;
+    if (successEmail) successEmail.textContent = email;
+
+    form.classList.add('hidden');
+    successBox?.classList.remove('hidden');
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    successBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+</script>

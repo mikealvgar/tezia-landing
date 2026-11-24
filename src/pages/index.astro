@@ -1,11 +1,33 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import CoverageBar from '../components/CoverageBar.astro';
+import Footer from '../components/Footer.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ImpactMetrics from '../components/ImpactMetrics.astro';
+import MethodologySection from '../components/MethodologySection.astro';
+import Navbar from '../components/Navbar.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import TeziaOperations3D from '../components/TeziaOperations3D.astro';
+import ValueBlocksSection from '../components/ValueBlocksSection.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Tezia Technologies | Desarrollo de Software a la Medida e IA Aplicada"
+  description="Desarrollamos software empresarial a la medida e implementaciones de IA para aplicaciones nuevas o existentes desde Teziutlán, Puebla para clientes en Puebla, CDMX, Guadalajara, Monterrey y Tijuana."
+>
+  <Navbar />
+  <main>
+    <HeroSection />
+    <CoverageBar />
+    <ServicesGrid />
+    <TeziaOperations3D />
+    <MethodologySection />
+    <ValueBlocksSection />
+    <AboutSection />
+    <ImpactMetrics />
+    <ContactBanner />
+  </main>
+  <Footer />
 </Layout>
