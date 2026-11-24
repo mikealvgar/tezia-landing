@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import opsImg from '../assets/images/tezia-3d-operations.jpg';
 import Icon from './ui/Icon.astro';
 ---
 
@@ -12,18 +14,22 @@ import Icon from './ui/Icon.astro';
       <div class="lg:col-span-6" data-reveal>
         <div class="relative mx-auto w-full max-w-2xl select-none lg:max-w-none">
           <div class="hero-photo-mask relative aspect-[1200/896] w-full overflow-hidden">
-            <img
-              src="/images/tezia-3d-operations.jpg"
+            <Picture
+              src={opsImg}
               alt="Arquitectura 3D de software a la medida e integración de sistemas de Tezia Technologies"
-              width="1200"
-              height="896"
+              formats={['avif', 'webp']}
+              widths={[400, 600, 840, 1200]}
+              sizes="(min-width: 1024px) 588px, (min-width: 672px) 672px, calc(100vw - 2rem)"
+              quality={68}
               loading="lazy"
               decoding="async"
+              pictureAttributes={{ class: 'block h-full w-full' }}
               class="h-full w-full object-cover object-center"
             />
 
             <!-- Precision-Aligned Animated Data Flow Overlay -->
             <svg
+              data-tezia-svg
               viewBox="0 0 1200 896"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -31,26 +37,6 @@ import Icon from './ui/Icon.astro';
               aria-hidden="true"
             >
               <defs>
-                <filter id="ops-glow-lime" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="7" result="blur1" />
-                  <feGaussianBlur stdDeviation="2.5" result="blur2" />
-                  <feMerge>
-                    <feMergeNode in="blur1" />
-                    <feMergeNode in="blur2" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-
-                <filter id="ops-glow-indigo" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="7" result="blur1" />
-                  <feGaussianBlur stdDeviation="2.5" result="blur2" />
-                  <feMerge>
-                    <feMergeNode in="blur1" />
-                    <feMergeNode in="blur2" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-
                 <!-- Exact Centerlines for the 2 Isometric Glass Conduits -->
                 <path
                   id="ops-conduit-lime"
@@ -77,7 +63,17 @@ import Icon from './ui/Icon.astro';
               </defs>
 
               <!-- 1. VOLT LIME CONDUIT (Inventarios -> Monitoreo) -->
-              <g filter="url(#ops-glow-lime)">
+              <g>
+                <use
+                  href="#ops-conduit-lime"
+                  stroke="#A9E538"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="tezia-data-beam"
+                  style="--beam-duration: 2.8s; --beam-delay: 0s;"
+                  opacity="0.22"
+                />
                 <use
                   href="#ops-conduit-lime"
                   stroke="#A9E538"
@@ -111,7 +107,17 @@ import Icon from './ui/Icon.astro';
               </circle>
 
               <!-- 2. ELECTRIC INDIGO CONDUIT (Venta por Mayoreo -> Monitoreo) -->
-              <g filter="url(#ops-glow-indigo)">
+              <g>
+                <use
+                  href="#ops-conduit-indigo"
+                  stroke="#5C64E9"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="tezia-data-beam"
+                  style="--beam-duration: 3.3s; --beam-delay: -0.9s;"
+                  opacity="0.22"
+                />
                 <use
                   href="#ops-conduit-indigo"
                   stroke="#5C64E9"
@@ -185,7 +191,7 @@ import Icon from './ui/Icon.astro';
           </div>
 
           <div class="flex items-start gap-4 rounded-lg border border-tezia-border-dark bg-tezia-surface p-4">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-tezia-border-dark bg-tezia-canvas text-tezia-indigo">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-tezia-border-dark bg-tezia-canvas text-tezia-indigo-light">
               <Icon name="workflow" class="h-4 w-4" />
             </span>
             <div>

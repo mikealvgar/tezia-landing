@@ -1,3 +1,8 @@
+import type { ImageMetadata } from 'astro';
+import iaVanguardiaImg from '../assets/images/ia-vanguardia-oficina.jpg';
+import monitoreoOpsImg from '../assets/images/monitoreo-operaciones.jpg';
+import softwareMayoreoImg from '../assets/images/software-mayoreo-oficina.jpg';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -33,7 +38,7 @@ export interface ValueBlock {
   description: string;
   bullets: string[];
   badge: string;
-  image: string;
+  image: ImageMetadata;
   imageAlt: string;
   captionTitle: string;
   captionDetail: string;
@@ -208,7 +213,7 @@ export const VALUE_BLOCKS: ValueBlock[] = [
       'Obtén una herramienta propia que evoluciona contigo sin pagar rentas por usuario.',
     ],
     badge: 'Adaptado a tu operación',
-    image: '/images/software-mayoreo-oficina.jpg',
+    image: softwareMayoreoImg,
     imageAlt: 'Equipo empresarial revisando una aplicación de venta por mayoreo e inventarios en oficina moderna',
     captionTitle: 'Venta por mayoreo y control comercial',
     captionDetail: 'Pedidos, precios por cliente e inventarios sincronizados al instante.',
@@ -225,7 +230,7 @@ export const VALUE_BLOCKS: ValueBlock[] = [
       'Atención cercana y directa desde Teziutlán, Puebla para clientes en todo el país.',
     ],
     badge: 'Control en tiempo real',
-    image: '/images/monitoreo-operaciones.jpg',
+    image: monitoreoOpsImg,
     imageAlt: 'Colaboradores analizando paneles de monitoreo operativo en computadoras de oficina',
     captionTitle: 'Monitoreo operativo centralizado',
     captionDetail: 'Supervisión de sucursales, alertas e indicadores desde cualquier dispositivo.',
@@ -243,7 +248,7 @@ export const VALUE_BLOCKS: ValueBlock[] = [
       'Arquitecturas modernas y privadas: la información de tu empresa siempre permanece bajo tu control.',
     ],
     badge: 'Apps existentes o nuevas',
-    image: '/images/ia-vanguardia-oficina.jpg',
+    image: iaVanguardiaImg,
     imageAlt: 'Ingenieros de software implementando soluciones de Inteligencia Artificial y tecnología de vanguardia en oficina corporativa',
     captionTitle: 'Inteligencia Artificial aplicada al negocio',
     captionDetail: 'Integración directa sobre sistemas vigentes o plataformas nuevas a la medida.',

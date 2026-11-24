@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import navbarWordmark from '../assets/brand/navbar-wordmark-tezia-dark.png';
 import { NAV_ITEMS } from '../data/site';
 import Icon from './ui/Icon.astro';
 ---
@@ -14,11 +16,14 @@ import Icon from './ui/Icon.astro';
       aria-label="Tezia Technologies — Inicio"
       class="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-tezia-volt"
     >
-      <img
-        src="/brand/navbar-wordmark-tezia-dark.png"
+      <Picture
+        src={navbarWordmark}
+        formats={['avif', 'webp']}
+        widths={[90, 180]}
+        sizes="90px"
+        width={90}
+        height={34}
         alt="TEZIA Technologies"
-        width="90"
-        height="34"
         loading="eager"
         decoding="async"
         class="h-8 w-auto object-contain"

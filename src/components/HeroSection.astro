@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import logoDark from '../assets/brand/logo-tezia-technologies-dark-transparent.png';
 import HeroIsometricScene from './HeroIsometricScene.astro';
 import Icon from './ui/Icon.astro';
 ---
@@ -7,14 +9,17 @@ import Icon from './ui/Icon.astro';
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-22">
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
       <!-- Left Column (50% -> 6 of 12 cols) -->
-      <div class="lg:col-span-6" data-reveal>
+      <div class="lg:col-span-6">
         <!-- Signature Tezia Banner Lockup + Clean Label (No repetitive dots) -->
         <div class="flex flex-wrap items-center gap-4">
-          <img
-            src="/brand/logo-tezia-technologies-dark-transparent.png"
+          <Picture
+            src={logoDark}
+            formats={['avif', 'webp']}
+            widths={[112, 224]}
+            sizes="(min-width: 640px) 108px, 92px"
+            width={108}
+            height={56}
             alt="Tezia Technologies"
-            width="136"
-            height="71"
             loading="eager"
             decoding="async"
             class="h-12 w-auto object-contain sm:h-14"
@@ -61,7 +66,7 @@ import Icon from './ui/Icon.astro';
             <span>Venta por mayoreo y monitoreo</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="flex h-5 w-5 items-center justify-center rounded bg-tezia-elevated text-tezia-indigo">
+            <span class="flex h-5 w-5 items-center justify-center rounded bg-tezia-elevated text-tezia-indigo-light">
               <Icon name="cpu" class="h-3.5 w-3.5" />
             </span>
             <span>IA para apps existentes o nuevas</span>
@@ -76,7 +81,7 @@ import Icon from './ui/Icon.astro';
       </div>
 
       <!-- Right Column (50% -> 6 of 12 cols): Animated 3D Isometric Data Transaction Scene -->
-      <div class="lg:col-span-6" data-reveal data-delay="120">
+      <div class="lg:col-span-6">
         <HeroIsometricScene />
       </div>
     </div>

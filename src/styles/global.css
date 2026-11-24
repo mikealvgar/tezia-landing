@@ -20,6 +20,7 @@
 
   /* Primary Green Accent (Volt Lime — Light Mode & Dark Mode) */
   --color-tezia-lime: #65A30D;
+  --color-tezia-lime-text: #3F6212;
   --color-tezia-lime-hover: #4D7C0F;
   --color-tezia-lime-soft: #EEF7E0;
   --color-tezia-lime-border: #D4E8B4;
@@ -29,14 +30,18 @@
 
   /* Secondary Brand Accent (Electric Indigo) */
   --color-tezia-indigo: #5C64E9;
+  --color-tezia-indigo-text: #4338CA;
+  --color-tezia-indigo-light: #818CF8;
   --color-tezia-indigo-hover: #4A52D4;
   --color-tezia-indigo-soft: #EEF0FD;
   --color-tezia-indigo-border: #D5D8FA;
+}
 
-  /* Typography */
-  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+@theme inline {
+  /* Typography mapped to Astro 7 self-hosted font CSS variables */
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
 @layer base {
@@ -58,6 +63,11 @@
 
   section[id] {
     scroll-margin-top: 5rem;
+  }
+
+  main > section:not(#inicio) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
   }
 }
 
@@ -85,7 +95,7 @@
   mask-composite: intersect;
 }
 
-/* Animated Glowing Data Transaction Pulses */
+/* Animated Glowing Data Transaction Pulses (Paused until SVG enters viewport) */
 @keyframes tezia-flow-dash {
   0% {
     stroke-dashoffset: 320;
@@ -136,18 +146,27 @@
   stroke-dasharray: 56 264;
   animation: tezia-flow-dash var(--beam-duration, 3.2s) linear infinite;
   animation-delay: var(--beam-delay, 0s);
+  animation-play-state: paused;
 }
 
 .tezia-data-beam-reverse {
   stroke-dasharray: 48 272;
   animation: tezia-flow-dash-reverse var(--beam-duration, 3.4s) linear infinite;
   animation-delay: var(--beam-delay, 0s);
+  animation-play-state: paused;
 }
 
 .tezia-node-ring {
   transform-box: fill-box;
   transform-origin: center;
   animation: tezia-node-pulse 2.6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+svg.is-animating .tezia-data-beam,
+svg.is-animating .tezia-data-beam-reverse,
+svg.is-animating .tezia-node-ring {
+  animation-play-state: running;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,17 +177,16 @@
   }
 }
 
-/* Scroll Reveal Animations (fade-in + 16px upward motion) */
-[data-reveal] {
+/* Scroll Reveal Animations (Progressive enhancement via html.js-reveal) */
+html.js-reveal [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
   transition:
     opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
 }
 
-[data-reveal].is-visible {
+html.js-reveal [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -178,7 +196,7 @@
     scroll-behavior: auto;
   }
 
-  [data-reveal] {
+  html.js-reveal [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;

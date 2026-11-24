@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import logoDark from '../assets/brand/logo-tezia-technologies-dark-transparent.png';
 import { FOOTER_COMPANY, FOOTER_SOLUTIONS, SITE_CONTACT } from '../data/site';
 import Icon from './ui/Icon.astro';
 
@@ -12,11 +14,14 @@ const currentYear = new Date().getFullYear();
       <!-- Column 1: Brand & Positioning -->
       <div class="lg:col-span-4">
         <a href="#inicio" aria-label="Tezia Technologies — Inicio" class="inline-block">
-          <img
-            src="/brand/logo-tezia-technologies-dark-transparent.png"
+          <Picture
+            src={logoDark}
             alt="Tezia Technologies"
-            width="148"
-            height="77"
+            formats={['avif', 'webp']}
+            widths={[112, 224]}
+            sizes="108px"
+            width={108}
+            height={56}
             loading="lazy"
             decoding="async"
             class="h-14 w-auto object-contain"

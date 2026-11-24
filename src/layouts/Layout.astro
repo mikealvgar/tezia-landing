@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 
 interface Props {
@@ -10,6 +11,27 @@ const {
   title = 'Tezia Technologies | Ingeniería de Software a la Medida e IA Aplicada',
   description = 'Diseñamos y desarrollamos software empresarial a la medida, arquitecturas de datos SQL e integraciones de Inteligencia Artificial privada para organizaciones que buscan escalar.',
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://tezia.tech');
+const ogImageURL = new URL('/og/og-image-open-graph-1200x630.png', canonicalURL);
+const twitterImageURL = new URL('/og/twitter-card-1200x600.png', canonicalURL);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Tezia Technologies',
+  url: canonicalURL.origin,
+  email: 'hola@tezia.tech',
+  description,
+  image: ogImageURL.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Teziutlán',
+    addressRegion: 'Puebla',
+    addressCountry: 'MX',
+  },
+  areaServed: ['Puebla', 'Ciudad de México', 'Guadalajara', 'Monterrey', 'Tijuana', 'México'],
+};
 ---
 
 <!doctype html>
@@ -20,6 +42,7 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B0F1A" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicons & PWA -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -30,21 +53,30 @@ const {
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og/og-image-open-graph-1200x630.png" />
+    <meta property="og:image" content={ogImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/og/twitter-card-1200x600.png" />
+    <meta name="twitter:image" content={twitterImageURL} />
 
-    <!-- Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Self-hosted Fonts via Astro 7 Fonts API -->
+    <Font cssVariable="--font-jakarta" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-inter" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-jetbrains" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      if (
+        'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
 
     <title>{title}</title>
   </head>
@@ -78,6 +110,39 @@ const {
         );
 
         revealNodes.forEach((node) => observer.observe(node));
+      }
+
+      const animatedSvgs = document.querySelectorAll<SVGSVGElement>('svg[data-tezia-svg]');
+      animatedSvgs.forEach((svg) => {
+        svg.pauseAnimations();
+      });
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window && animatedSvgs.length > 0) {
+        const startSvg = (svg: SVGSVGElement) => {
+          svg.classList.add('is-animating');
+          svg.unpauseAnimations();
+        };
+
+        const svgObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const svg = entry.target as SVGSVGElement;
+              if (entry.isIntersecting) {
+                if ('requestIdleCallback' in window) {
+                  window.requestIdleCallback(() => startSvg(svg), { timeout: 250 });
+                } else {
+                  setTimeout(() => startSvg(svg), 150);
+                }
+              } else {
+                svg.classList.remove('is-animating');
+                svg.pauseAnimations();
+              }
+            });
+          },
+          { threshold: 0.05 }
+        );
+
+        animatedSvgs.forEach((svg) => svgObserver.observe(svg));
       }
     </script>
   </body>
